@@ -13,6 +13,7 @@ import CategoryList from "@/components/home/CategoryList";
 import SectionTitle from "@/components/home/SectionTitle";
 import HeroNewsCard  from "@/components/home/HeroNewsCard";
 import NewsCard  from "@/components/home/NewsCard"
+import { useNews } from "@/context/NewsContext";
 
 import { getLatestNews } from "@/services/news/news.service";
 import { NewsArticle } from "@/types/news";
@@ -23,22 +24,9 @@ import { Colors } from "@/theme/colors";
 
 export default function HomeScreen() {
 
-  const [news, setNews] = useState<NewsArticle[]>([]);
+  const { news, loading, refresh } = useNews();
 
-  useEffect(() => {
-    loadNews();
-  }, []);
 
-  async function loadNews() {
-
-    try {
-      const response = await getLatestNews();
-
-      setNews(response.results);
-    } catch (err) {
-      console.log(err);
-    }
-  }
 
 
 
@@ -51,6 +39,8 @@ export default function HomeScreen() {
   keyExtractor={(item) => item.article_id}
   showsVerticalScrollIndicator={false}
   contentContainerStyle={styles.content}
+  refreshing={loading}
+  onRefresh={refresh}
   ListHeaderComponent={
     <>
       <Header />

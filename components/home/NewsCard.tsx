@@ -10,6 +10,7 @@ import {
   import { Colors } from "@/theme/colors";
   import { Ionicons } from "@expo/vector-icons";
 import { formatDate } from "@/utils/formatDate";
+import { router } from "expo-router";
   
   interface Props {
     article: NewsArticle;
@@ -17,7 +18,18 @@ import { formatDate } from "@/utils/formatDate";
   
   export default function NewsCard({ article }: Props) {
     return (
-      <Pressable style={styles.card}>
+      <Pressable 
+      style={styles.card}
+      onPress={() =>
+        router.push({
+            pathname: "/news/[id]",
+            params: {
+                id: article.article_id,
+            },
+        })
+    }
+
+      >
         <Image
           source={{
             uri:
