@@ -40,37 +40,42 @@ export default function CategoryList() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    paddingBottom: 20,
-  },
-
-  category: {
-    backgroundColor: Colors.white,
-
-    paddingHorizontal: 18,
-
-    paddingVertical: 10,
-
-    borderRadius: 25,
-
-    marginRight: 10,
-
-    borderWidth: 1,
-
-    borderColor: Colors.border,
-  },
-
-  activeCategory: {
-    backgroundColor: Colors.primary,
-  },
-
-  text: {
-    color: Colors.text,
-
-    fontWeight: "600",
-  },
-
-  activeText: {
-    color: Colors.white,
-  },
-});
+    container: {
+      paddingVertical: 10,
+      paddingRight: 20,
+      alignItems: "center", // ⭐ Prevent stretching
+    },
+  
+    category: {
+      paddingHorizontal: 18,
+      height: 42,
+      borderRadius: 21,
+  
+      justifyContent: "center",
+      alignItems: "center",
+  
+      marginRight: 10,
+  
+      backgroundColor: Colors.white,
+  
+      borderWidth: 1,
+      borderColor: Colors.border,
+  
+      alignSelf: "flex-start", // ⭐ Important
+    },
+  
+    activeCategory: {
+      backgroundColor: Colors.primary,
+      borderColor: Colors.primary,
+    },
+  
+    text: {
+      fontSize: 15,
+      fontWeight: "600",
+      color: Colors.text,
+    },
+  
+    activeText: {
+      color: "#fff",
+    },
+  });
