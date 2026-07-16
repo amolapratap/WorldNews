@@ -1,5 +1,5 @@
+import { Image } from "expo-image";
 import {
-  ImageBackground,
   Pressable,
   StyleSheet,
   Text,
@@ -16,33 +16,33 @@ export default function HeroNewsCard({
   article,
 }: Props) {
   return (
-    <Pressable style={styles.container}>
-      <ImageBackground
-        source={{
-          uri:
-            article.image_url ||
-            "https://picsum.photos/600/400",
-        }}
+    <Pressable style={styles.card}>
+      <Image
+        source={
+          article.image_url ??
+          "https://picsum.photos/800/600"
+        }
         style={styles.image}
-        imageStyle={styles.imageRadius}
-      >
-        <View style={styles.overlay}>
-          <Text style={styles.category}>
-            {article.category?.[0] ?? "News"}
-          </Text>
+        contentFit="cover"
+        transition={300}
+      />
 
-          <Text
-            style={styles.title}
-            numberOfLines={2}
-          >
-            {article.title}
-          </Text>
+      <View style={styles.overlay}>
+        <Text style={styles.category}>
+          {article.category?.[0] ?? "News"}
+        </Text>
 
-          <Text style={styles.source}>
-            {article.source_name}
-          </Text>
-        </View>
-      </ImageBackground>
+        <Text
+          numberOfLines={2}
+          style={styles.title}
+        >
+          {article.title}
+        </Text>
+
+        <Text style={styles.source}>
+          {article.source_name}
+        </Text>
+      </View>
     </Pressable>
   );
 }
@@ -97,4 +97,14 @@ const styles = StyleSheet.create({
 
     opacity: 0.8,
   },
+
+  card:{
+    borderRadius:22,
+
+    overflow:"hidden",
+
+    marginBottom:24,
+
+    backgroundColor:"#fff",
+},
 });
